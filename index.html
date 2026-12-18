@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="nl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archival Noir CV Carrousel — Raphael Ligt</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2pdf.js voor directe 1-klik A4-PDF download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       ARCHIVAL VELLUM (LIGHT) & ARCHIVAL NOIR (DARK) TOKENS
+       ========================================================= */
+    :root {
+      --bg-page: #F4F1EA;
+      --bg-card: #FAF8F3;
+      --bg-subtle: #ECE7DC;
+      --ink-primary: #1A1A1A;
+      --ink-secondary: #3E3B35;
+      --ink-muted: #6E685E;
+      --border-hairline: rgba(26, 26, 26, 0.16);
+      --border-strong: rgba(26, 26, 26, 0.85);
+      --accent-terra: #8F4526;
+      --accent-bronze: #7A5C2E;
+      --chalk-stroke: rgba(26, 26, 26, 0.34);
+      --shadow-card: 4px 4px 0px rgba(26, 26, 26, 0.85);
+    }
+
+    html.dark {
+      --bg-page: #121110;
+      --bg-card: #1A1917;
+      --bg-subtle: #24221F;
+      --ink-primary: #ECE8DF;
+      --ink-secondary: #C5BFB3;
+      --ink-muted: #8E887C;
+      --border-hairline: rgba(236, 232, 223, 0.15);
+      --border-strong: rgba(236, 232, 223, 0.78);
+      --accent-terra: #D67B56;
+      --accent-bronze: #C9A66B;
+      --chalk-stroke: rgba(236, 232, 223, 0.34);
+      --shadow-card: 4px 4px 0px rgba(236, 232, 223, 0.22);
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    .archival-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .archival-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .hairline-divider { border-color: var(--border-hairline); }
+
+    /* Slide transities */
+    .slide-panel {
+      display: none;
+      animation: fadeSlide 0.26s ease-out;
+    }
+    .slide-panel.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Doorlopende krijtlijn SVG (uitsluitend Slide 02) */
+    .chalk-path {
+      stroke: var(--chalk-stroke);
+      stroke-dasharray: 6 6;
+      fill: none;
+    }
+
+    /* Polaroid kaart styling (Slide 04) */
+    .polaroid-frame {
+      background-color: #FCFBF7;
+      color: #1A1A1A;
+      border: 1px solid rgba(26, 26, 26, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .polaroid-frame:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.18);
+    }
+
+    /* =========================================================
+       1-PAGINA A4 RESUME & PRINT REGELS (210MM × 297MM)
+       ========================================================= */
+    #a4-resume {
+      width: 210mm;
+      min-height: 296mm;
+      max-height: 297mm;
+      background: #FFFFFF;
+      color: #1A1A1A;
+      padding: 11mm 12mm;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.35;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        background: #FFFFFF !important;
+        color: #1A1A1A !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+      }
+
+      body * {
+        visibility: hidden;
+      }
+
+      #a4-resume,
+      #a4-resume * {
+        visibility: visible;
+      }
+
+      #a4-resume {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 11mm 12mm !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#8F4526] selection:text-white">
+
+  <!-- TOAST MELDING -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg font-mono text-xs shadow-lg border" style="background-color: var(--ink-primary); color: var(--bg-card); border-color: var(--border-strong);">
+    Status
+  </div>
+
+  <div id="app-shell" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 flex-1 flex flex-col">
+
+    <!-- TOP NAVIGATIEBALK (01–05) -->
+    <header class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b hairline-divider">
+      <div class="flex items-center gap-3">
+        <span class="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase px-2.5 py-1 rounded archival-subtle" style="color: var(--accent-terra);">
+          RAPHAEL LIGT // FIS DOSSIER
+        </span>
+      </div>
+
+      <!-- Slide-dots 01 t/m 05 -->
+      <nav aria-label="Slide navigatie" class="flex items-center gap-1.5 sm:gap-2 order-3 lg:order-2 w-full lg:w-auto justify-center pt-2 lg:pt-0">
+        <button type="button" onclick="goToSlide(0)" class="slide-dot font-mono text-[11px] px-2.5 py-1 rounded transition cursor-pointer" data-dot="0">01</button>
+        <button type="button" onclick="goToSlide(1)" class="slide-dot font-mono text-[11px] px-2.5 py-1 rounded transition cursor-pointer" data-dot="1">02</button>
+        <button type="button" onclick="goToSlide(2)" class="slide-dot font-mono text-[11px] px-2.5 py-1 rounded transition cursor-pointer" data-dot="2">03</button>
+        <button type="button" onclick="goToSlide(3)" class="slide-dot font-mono text-[11px] px-2.5 py-1 rounded transition cursor-pointer" data-dot="3">04</button>
+        <button type="button" onclick="goToSlide(4)" class="slide-dot font-mono text-[11px] px-2.5 py-1 rounded transition cursor-pointer" data-dot="4">05</button>
+      </nav>
+
+      <!-- Actieknoppen -->
+      <div class="flex items-center gap-2 order-2 lg:order-3">
+        <button
+          type="button"
+          onclick="goToSlide(4)"
+          class="font-mono text-[11px] font-semibold tracking-wider px-3 py-1.5 rounded transition cursor-pointer bg-[var(--ink-primary)] text-[var(--bg-card)] hover:opacity-90"
+          title="Ga naar 1-pagina A4 PDF export"
+        >
+          A4 PDF ↗
+        </button>
+        <button
+          type="button"
+          id="lang-toggle"
+          onclick="toggleLanguage()"
+          class="font-mono text-[11px] font-semibold tracking-wider px-3 py-1.5 rounded archival-subtle hover:opacity-80 transition cursor-pointer"
+          title="Wissel taal (NL / EN)"
+        >
+          NL / EN
+        </button>
+        <button
+          type="button"
+          id="theme-toggle"
+          onclick="toggleTheme()"
+          class="font-mono text-[11px] font-semibold tracking-wider px-3 py-1.5 rounded archival-subtle hover:opacity-80 transition cursor-pointer"
+          title="Wissel Archival Vellum / Archival Noir"
+        >
+          NOIR
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN SLIDE VIEWPORT -->
+    <main class="flex-1 flex items-center">
+
+      <!-- =========================================================
+           SLIDE 01: INTRODUCTIE & KERNPROFIEL
+           ========================================================= -->
+      <section class="slide-panel active w-full" data-slide="0">
+        <div class="archival-card rounded-xl p-6 sm:p-10 md:p-12 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b hairline-divider">
+            <span class="font-mono text-[11px] tracking-[0.2em] uppercase" style="color: var(--accent-terra);">
+              01 // <span data-i18n="s1_kicker">CURRICULUM VITAE &amp; PROFIEL</span>
+            </span>
+            <span class="font-mono text-[11px] tracking-wider px-2.5 py-0.5 rounded archival-subtle" style="color: var(--ink-secondary);">
+              Zwolle, NL
+            </span>
+          </div>
+
+          <div class="max-w-4xl mx-auto text-center">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] mb-2" style="color: var(--ink-muted);" data-i18n="s1_target_role">
+              Kandidaat Fulfilment Integration Specialist — IKEA Zwolle
+            </p>
+            <h1 class="font-serif text-4xl sm:text-6xl md:text-[64px] font-bold tracking-tight leading-[1.05]">
+              Raphael Ligt
+            </h1>
+            <div class="mt-4 inline-flex items-center px-4 py-1.5 rounded-full archival-subtle">
+              <p class="font-mono text-xs sm:text-[13px] tracking-[0.2em] uppercase font-semibold" data-i18n="s1_character_line">
+                OPLOSSINGSGERICHT • STRESSBESTENDIG
+              </p>
+            </div>
+          </div>
+
+          <hr class="my-7 border-t hairline-divider" />
+
+          <!-- Introductietekst -->
+          <div class="max-w-3xl mx-auto space-y-4 text-sm sm:text-[15px] leading-relaxed" style="color: var(--ink-secondary);">
+            <p data-i18n="s1_bio_p1">
+              Al sinds 2014 beweeg ik mee met de flow van de logistieke operatie in IKEA Zwolle — van uitzendkracht naar co-worker, vijf jaar als warenlegger van het Talon, zes maanden interne stage tussen CFF Operation en Integration, en mijn huidige verantwoordelijkheid als Fulfilment Coordinator. Ik zie van nature waar stromen schuren en hoe assortiment, beschikbare ruimte, systemen en mensen elkaar beïnvloeden.
+            </p>
+            <p data-i18n="s1_bio_p2">
+              Die praktische basis verbind ik nu met mijn HBO Associate Degree Bedrijfskunde (specialisatie Business Analist) en mijn ervaring in Excel — van het analyseren van voorraad- en procesdata met draaitabellen en Power Query tot het vertalen van cijfers naar heldere, werkbare overzichten. Als Fulfilment Integration Specialist wil ik cijfers vertalen naar heldere, werkbare overzichten en Sales en Logistiek nog strakker op elkaar laten aansluiten — voor optimale voorraadbeschikbaarheid en een soepele Omnichannel klantervaring.
+            </p>
+          </div>
+
+          <!-- 3-koloms redactionele dossierstrook onderaan -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-9 pt-6 border-t hairline-divider text-left">
+            <div class="md:pr-4 md:border-r hairline-divider">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold mb-1.5" style="color: var(--accent-terra);" data-i18n="s1_col1_label">
+                OPLEIDING &amp; FOCUS
+              </p>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s1_col1_val">
+                HBO AD Bedrijfskunde — Business Analist (NCOI, afronding zomer 2027)
+              </p>
+            </div>
+
+            <div class="md:px-2 md:border-r hairline-divider">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold mb-1.5" style="color: var(--accent-bronze);" data-i18n="s1_col2_label">
+                KERNCOMPETENTIES
+              </p>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s1_col2_val">
+                SLM Voorraadbeheer · Excel · Procesmapping · Structuur &amp; Overzicht · Conceptuele denker
+              </p>
+            </div>
+
+            <div class="md:pl-2 flex flex-col justify-between">
+              <div>
+                <p class="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold mb-1.5" style="color: var(--accent-terra);" data-i18n="s1_col3_label">
+                  BESCHIKBAARHEID
+                </p>
+                <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s1_col3_val">
+                  36 uur/week · Vroege &amp; weekenddiensten · Direct inzetbaar
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="goToSlide(1)"
+                class="mt-3 self-start font-mono text-[11px] font-semibold tracking-wider underline underline-offset-4 hover:opacity-75 transition cursor-pointer"
+                style="color: var(--ink-primary);"
+                data-i18n="s1_follow_line"
+              >
+                Volg de lijn: 2014 → Heden ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 02: LOOPBAAN HIGHLIGHTS (MET DOORLOPENDE KRIJTLIJN)
+           ========================================================= -->
+      <section class="slide-panel w-full" data-slide="1">
+        <div class="archival-card rounded-xl p-6 sm:p-10 relative overflow-hidden">
+          <!-- Doorlopende horizontale krijtlijn SVG -->
+          <svg class="hidden md:block absolute inset-x-0 top-[54%] -translate-y-1/2 w-full h-16 pointer-events-none" viewBox="0 0 1000 60" preserveAspectRatio="none">
+            <path d="M 0 32 Q 250 18, 500 30 L 960 30" class="chalk-path" stroke-width="2" />
+            <circle cx="964" cy="30" r="4.5" fill="var(--accent-terra)" />
+          </svg>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b hairline-divider">
+            <span class="font-mono text-[11px] tracking-[0.2em] uppercase" style="color: var(--accent-terra);" data-i18n="s2_kicker">
+              02 // Loopbaan Highlights
+            </span>
+            <span class="font-mono text-[11px]" style="color: var(--ink-muted);">2014 — 2025</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-2" data-i18n="s2_title">
+            Van de vloer naar procesbeheer
+          </h2>
+          <p class="text-xs sm:text-sm mb-7 max-w-2xl" style="color: var(--ink-secondary);" data-i18n="s2_sub">
+            Klik op een tijdlijn-knoop langs de lijn voor het operationele verhaal achter de rol.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 relative z-10">
+            <!-- Kaart 1 -->
+            <article onclick="selectNode('n1')" id="node-s2-n1" class="rounded-lg p-5 archival-subtle cursor-pointer transition hover:opacity-95 ring-1 ring-[var(--accent-terra)]">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold bg-[var(--ink-primary)] text-[var(--bg-card)]">01</span>
+                <span class="font-mono text-[11px]" style="color: var(--accent-terra);">2014 – 2017</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold mb-1.5" data-i18n="s2_n1_title">Start in de Operatie</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s2_n1_short">
+                Van uitzendkracht naar vaste Co-Worker; basis gelegd in Inbound, Gatekeeping en Replenishment.
+              </p>
+            </article>
+
+            <!-- Kaart 2 -->
+            <article onclick="selectNode('n2')" id="node-s2-n2" class="rounded-lg p-5 archival-subtle cursor-pointer transition hover:opacity-95">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold bg-[var(--ink-primary)] text-[var(--bg-card)]">02</span>
+                <span class="font-mono text-[11px]" style="color: var(--accent-terra);">2017 – 2020</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold mb-1.5" data-i18n="s2_n2_title">Dagverantwoordelijke &amp; Stagebegeleider</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s2_n2_short">
+                Drie jaar ontwikkeld in de aansturing van het Goodsflow-proces en stagebegeleiding op retourenoptimalisatie in de Markethall.
+              </p>
+            </article>
+
+            <!-- Kaart 3 -->
+            <article onclick="selectNode('n3')" id="node-s2-n3" class="rounded-lg p-5 archival-subtle cursor-pointer transition hover:opacity-95">
+              <div class="flex items-center justify-between mb-3">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center font-mono text-xs font-bold bg-[var(--ink-primary)] text-[var(--bg-card)]">03</span>
+                <span class="font-mono text-[11px]" style="color: var(--accent-terra);">2020 – 2025</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold mb-1.5" data-i18n="s2_n3_title">5 jaar Warenlegging Talon</h3>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s2_n3_short">
+                Verantwoordelijk voor locatie-indeling en Fullserve-pickingefficiëntie voor low-flow artikelen; balans tussen assortiment, loopmeters en beschikbare ruimte.
+              </p>
+            </article>
+          </div>
+
+          <div class="mt-6 p-5 rounded-lg border hairline-divider" style="background-color: var(--bg-page);">
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] mb-1" style="color: var(--accent-terra);" id="s2-detail-tag">
+              IJKPUNT 01 // 2014 – 2017 · START IN DE OPERATIE
+            </p>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--ink-primary);" id="s2-detail-text">
+              Door te beginnen in de fysieke uitvoering op de vloer heb ik elke stap van vrachtwagen tot verkoopvloer zelf gedraaid. Daardoor zie ik direct hoe keuzes aan de systeemkant doorwerken in loopmeters, werkdruk en voorraadnauwkeurigheid. In deze periode legde ik de basis in de processen rondom de Gatekeeper-rol, Inbound en Replenishment in samenwerking met Dagverantwoordelijken en Teammanagers.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 03: PRAKTIJKCASES (ZONDER DOORLOPENDE TIJDLIJN)
+           ========================================================= -->
+      <section class="slide-panel w-full" data-slide="2">
+        <div class="archival-card rounded-xl p-6 sm:p-10 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b hairline-divider">
+            <span class="font-mono text-[11px] tracking-[0.2em] uppercase" style="color: var(--accent-bronze);" data-i18n="s3_kicker">
+              03 // Praktijkcases
+            </span>
+            <span class="font-mono text-[11px]" style="color: var(--ink-muted);" data-i18n="s3_meta">
+              3 CONCREET UITGEWERKTE CASUSSEN
+            </span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-2" data-i18n="s3_title">
+            Praktijkcases &amp; Analytische Toolbox
+          </h2>
+          <p class="text-xs sm:text-sm mb-7 max-w-2xl" style="color: var(--ink-secondary);" data-i18n="s3_sub">
+            Drie op zichzelf staande praktijkcases die laten zien hoe ik samenwerking, data-analyse en voorraadstructuur direct inzet binnen een Integration-rol.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Casus 01 -->
+            <article class="rounded-lg p-5 archival-subtle flex flex-col justify-between border-t-2" style="border-top-color: var(--accent-terra);">
+              <div>
+                <p class="font-mono text-[10px] tracking-[0.12em] uppercase font-semibold mb-2" style="color: var(--accent-terra);" data-i18n="s3_c1_label">
+                  CASUS 01 // INTERNE STAGE CFF OPERATION &amp; INTEGRATION
+                </p>
+                <h3 class="font-serif text-xl font-bold leading-snug mb-1.5" data-i18n="s3_c1_title">
+                  Process Discovery Workshop
+                </h3>
+                <p class="font-mono text-[10px] uppercase tracking-wider mb-3 pb-2 border-b hairline-divider" style="color: var(--ink-muted);">
+                  Tools: <span data-i18n="s3_c1_tools">Business Process Modelling · Miro</span>
+                </p>
+                <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s3_c1_body">
+                  Tijdens mijn stage heb ik samen met de CFF Manager gekeken hoe we een stevig fundament konden bouwen tussen FOTL en FIS binnen het nieuwe CFF-team. Als voorbereiding op het Lean-traject vanuit IKEA NL organiseerde en faciliteerde ik een Process Discovery Workshop in Miro. Het doel was een gezamenlijk vertrekpunt creëren waarmee het team via een duidelijke visie en missie de samenwerking kon versterken en knelpunten kon identificeren. Hoewel de sessie door de rijke discussie bij Visie &amp; Missie bleef hangen, gaf het de CFF Manager, FOTL en FIS wel waardevol inzicht in de gezamenlijke koers.
+                </p>
+              </div>
+              <p class="mt-4 pt-3 border-t hairline-divider text-[11.5px] leading-relaxed" style="color: var(--ink-primary);" data-i18n="s3_c1_fis">
+                <strong>Link met FIS:</strong> Versterken van de samenwerking tussen teams, kennis actief delen en procesverbetering structureren.
+              </p>
+            </article>
+
+            <!-- Casus 02 -->
+            <article class="rounded-lg p-5 archival-subtle flex flex-col justify-between border-t-2" style="border-top-color: var(--accent-bronze);">
+              <div>
+                <p class="font-mono text-[10px] tracking-[0.12em] uppercase font-semibold mb-2" style="color: var(--accent-bronze);" data-i18n="s3_c2_label">
+                  CASUS 02 // INTERNE STAGE CFF OPERATION &amp; INTEGRATION
+                </p>
+                <h3 class="font-serif text-xl font-bold leading-snug mb-1.5" data-i18n="s3_c2_title">
+                  Zomerpiek ’25 Inzichten
+                </h3>
+                <p class="font-mono text-[10px] uppercase tracking-wider mb-3 pb-2 border-b hairline-divider" style="color: var(--ink-muted);">
+                  Tools: <span data-i18n="s3_c2_tools">Excel</span>
+                </p>
+                <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s3_c2_body">
+                  Ter voorbereiding op de Zomerpiek 2025 verzamelde ik historische data uit de dagrapporten van Operations over 2023 en 2024. In Microsoft Excel maakte ik deze gegevens overzichtelijk en vertaalde ik ze naar concrete inzichten, zoals de toename van het aantal en type vrachten tijdens de zomerpiek, het gemiddelde aantal ontvangen vrachten per weekdag en de stijging in paklijstregels. Door deze data naast de STP-volumes te leggen, zocht ik naar trends om staffing en werkrollen beter te laten aansluiten op de verwachte volumes.
+                </p>
+              </div>
+              <p class="mt-4 pt-3 border-t hairline-divider text-[11.5px] leading-relaxed" style="color: var(--ink-primary);" data-i18n="s3_c2_fis">
+                <strong>Link met FIS:</strong> Peak planning, forecasting en technische analyses vertalen naar begrijpelijke overzichten voor teammanagers.
+              </p>
+            </article>
+
+            <!-- Casus 03 -->
+            <article class="rounded-lg p-5 archival-subtle flex flex-col justify-between border-t-2" style="border-top-color: var(--accent-terra);">
+              <div>
+                <p class="font-mono text-[10px] tracking-[0.12em] uppercase font-semibold mb-2" style="color: var(--accent-terra);" data-i18n="s3_c3_label">
+                  CASUS 03 // VRIJWILLIGERSWERK OP AFSTAND
+                </p>
+                <h3 class="font-serif text-xl font-bold leading-snug mb-1.5" data-i18n="s3_c3_title">
+                  Noodhulp Overstromingen Valencia 2024
+                </h3>
+                <p class="font-mono text-[10px] uppercase tracking-wider mb-3 pb-2 border-b hairline-divider" style="color: var(--ink-muted);">
+                  Tools: <span data-i18n="s3_c3_tools">Google Sheets · Google Forms</span>
+                </p>
+                <p class="text-xs leading-relaxed" style="color: var(--ink-secondary);" data-i18n="s3_c3_body">
+                  In een hectische noodhulpsituatie in Valencia bouwde ik vanaf nul een complete magazijnindeling, werkproces en QR-gekoppelde voorraadregistratie in Google Sheets en Google Forms. Zo behielden wisselende teams realtime overzicht over binnenkomende en uitgaande noodhulpgoederen. Ik bracht dit project in enkele dagen van concept tot werkend systeem — zonder voorafgaande kennis van het project en volledig op afstand in het Engels en Spaans.
+                </p>
+              </div>
+              <p class="mt-4 pt-3 border-t hairline-divider text-[11.5px] leading-relaxed" style="color: var(--ink-primary);" data-i18n="s3_c3_fis">
+                <strong>Link met FIS:</strong> Zelfsturend en stressbestendig werken, snel schakelen en uit chaos direct een betrouwbare voorraadstructuur bouwen.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 04: WANNEER IK UITKLOK (STATISCHE POLAROIDS VOOR GITHUB)
+           ========================================================= -->
+      <section class="slide-panel w-full" data-slide="3">
+        <div class="archival-card rounded-xl p-6 sm:p-10 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b hairline-divider">
+            <span class="font-mono text-[11px] tracking-[0.2em] uppercase" style="color: var(--accent-bronze);" data-i18n="s4_kicker">
+              04 // Persoonlijk
+            </span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-2" data-i18n="s4_title">
+            Wanneer ik uitklok
+          </h2>
+          <p class="text-xs sm:text-sm mb-7 max-w-2xl" style="color: var(--ink-secondary);" data-i18n="s4_sub">
+            Drie passies die mij buiten werktijd opladen — en die direct terugkomen in mijn oog voor ritme, precisie en mensen.
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7 max-w-5xl mx-auto py-1">
+
+            <!-- POLAROID 1: MUZIEK & STUDIO -->
+            <figure class="polaroid-frame p-3.5 pb-5 rounded-sm md:-rotate-2 flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xs bg-[#1E1C1A]">
+                  <img
+                    src="images/muziek.jpg"
+                    alt="Muziek & Studio"
+                    class="w-full h-full object-cover"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <svg viewBox="0 0 320 240" class="hidden w-full h-full">
+                    <defs>
+                      <linearGradient id="studioGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#26211D" />
+                        <stop offset="100%" stop-color="#141312" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="320" height="240" fill="url(#studioGrad)" />
+                    <circle cx="118" cy="120" r="68" fill="#11100F" stroke="#C9A66B" stroke-width="1.5" stroke-opacity="0.65" />
+                    <circle cx="118" cy="120" r="50" fill="none" stroke="#ECE8DF" stroke-width="0.7" stroke-opacity="0.18" />
+                    <circle cx="118" cy="120" r="34" fill="none" stroke="#ECE8DF" stroke-width="0.7" stroke-opacity="0.18" />
+                    <circle cx="118" cy="120" r="20" fill="#8F4526" />
+                    <circle cx="118" cy="120" r="4" fill="#FAF8F3" />
+                    <g stroke="#D67B56" stroke-width="3" stroke-linecap="round">
+                      <line x1="214" y1="95" x2="214" y2="145" />
+                      <line x1="226" y1="75" x2="226" y2="165" />
+                      <line x1="238" y1="60" x2="238" y2="180" />
+                      <line x1="250" y1="84" x2="250" y2="156" />
+                      <line x1="262" y1="68" x2="262" y2="172" />
+                      <line x1="274" y1="92" x2="274" y2="148" />
+                    </g>
+                    <text x="16" y="26" fill="#C9A66B" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">ALT R&amp;B // PRODUCING</text>
+                    <text x="16" y="224" fill="#ECE8DF" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="9">images/muziek.jpg</text>
+                  </svg>
+                </div>
+                <figcaption class="mt-3 text-xs leading-relaxed text-zinc-800">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#8F4526] font-semibold">01 // MUZIEK &amp; STUDIO</p>
+                  <h3 class="font-serif text-lg font-bold text-zinc-950 mt-0.5" data-i18n="s4_p1_title">Muziek &amp; Studio</h3>
+                  <p class="mt-1 text-[11.5px] text-zinc-700" data-i18n="s4_p1_desc">
+                    Alternatieve R&amp;B, producing en songwriting — luisteren naar nuance, ritme en gelaagdheid. In mijn thuisstudio analyseer ik frequenties, melodieën en bewerk ik sounds tot ze één harmonie vormen.
+                  </p>
+                </figcaption>
+              </div>
+            </figure>
+
+            <!-- POLAROID 2: AMBACHTELIJK BAKKEN & KOKEN -->
+            <figure class="polaroid-frame p-3.5 pb-5 rounded-sm md:rotate-1 flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xs bg-[#2A2118]">
+                  <img
+                    src="images/bakken.jpg"
+                    alt="Ambachtelijk Bakken & Koken"
+                    class="w-full h-full object-cover"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <svg viewBox="0 0 320 240" class="hidden w-full h-full">
+                    <defs>
+                      <linearGradient id="bakeGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#35281C" />
+                        <stop offset="100%" stop-color="#1E1711" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="320" height="240" fill="url(#bakeGrad)" />
+                    <ellipse cx="160" cy="134" rx="102" ry="44" transform="rotate(-10 160 134)" fill="#C68B49" stroke="#F5E6CC" stroke-width="1.5" />
+                    <path d="M 102 124 Q 124 114, 134 134" fill="none" stroke="#F5E6CC" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M 142 117 Q 164 107, 174 127" fill="none" stroke="#F5E6CC" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M 182 110 Q 204 100, 214 120" fill="none" stroke="#F5E6CC" stroke-width="2.5" stroke-linecap="round" />
+                    <text x="16" y="26" fill="#E3B778" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">TARTE TATIN • STOKBROOD</text>
+                    <text x="16" y="224" fill="#ECE8DF" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="9">images/bakken.jpg</text>
+                  </svg>
+                </div>
+                <figcaption class="mt-3 text-xs leading-relaxed text-zinc-800">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#7A5C2E] font-semibold">02 // AMBACHT &amp; PROCES</p>
+                  <h3 class="font-serif text-lg font-bold text-zinc-950 mt-0.5" data-i18n="s4_p2_title">Ambachtelijk Bakken &amp; Koken</h3>
+                  <p class="mt-1 text-[11.5px] text-zinc-700" data-i18n="s4_p2_desc">
+                    Michelin-level Tarte Tatin, kaneelbroodjes en stokbroden. Zeker eens in de maand verandert mijn keuken in een ambachtelijke bakkerij, of test ik een nieuw hartig recept — precisie in hydratatie, timing en procesbeheersing is key.
+                  </p>
+                </figcaption>
+              </div>
+            </figure>
+
+            <!-- POLAROID 3: VADERSCHAP -->
+            <figure class="polaroid-frame p-3.5 pb-5 rounded-sm md:-rotate-1 flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-xs bg-[#1F2724]">
+                  <img
+                    src="images/vaderschap.jpg"
+                    alt="Vaderschap"
+                    class="w-full h-full object-cover"
+                    onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+                  />
+                  <svg viewBox="0 0 320 240" class="hidden w-full h-full">
+                    <defs>
+                      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#22302C" />
+                        <stop offset="100%" stop-color="#161D1B" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="320" height="240" fill="url(#skyGrad)" />
+                    <circle cx="160" cy="126" r="42" fill="#D67B56" fill-opacity="0.85" />
+                    <path d="M 0 156 Q 85 124, 175 148 T 320 136 L 320 240 L 0 240 Z" fill="#121816" />
+                    <path d="M 142 240 Q 154 190, 165 148" fill="none" stroke="#C9A66B" stroke-width="2" stroke-dasharray="4 4" />
+                    <text x="16" y="26" fill="#C9A66B" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2">AANDACHT • AVONTUUR • BALANS</text>
+                    <text x="16" y="224" fill="#ECE8DF" fill-opacity="0.6" font-family="JetBrains Mono, monospace" font-size="9">images/vaderschap.jpg</text>
+                  </svg>
+                </div>
+                <figcaption class="mt-3 text-xs leading-relaxed text-zinc-800">
+                  <p class="font-mono text-[10px] uppercase tracking-wider text-[#8F4526] font-semibold">03 // BASIS &amp; BALANS</p>
+                  <h3 class="font-serif text-lg font-bold text-zinc-950 mt-0.5" data-i18n="s4_p3_title">Vaderschap</h3>
+                  <p class="mt-1 text-[11.5px] text-zinc-700" data-i18n="s4_p3_desc">
+                    Tijd doorbrengen met mijn dochter — samen op avontuur, aandacht en tijd voor elkaar, en soms gewoon lekker bankhangen.
+                  </p>
+                </figcaption>
+              </div>
+            </figure>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SLIDE 05: 1-PAGINA A4-PDF EXPORT & LIVE VOORVERTONING
+           ========================================================= -->
+      <section class="slide-panel w-full" data-slide="4">
+        <div class="archival-card rounded-xl p-6 sm:p-8 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b hairline-divider">
+            <div>
+              <span class="font-mono text-[11px] tracking-[0.2em] uppercase block" style="color: var(--accent-terra);" data-i18n="s5_kicker">
+                05 // Dossier Export
+              </span>
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1" data-i18n="s5_title">
+                1-Pagina A4 CV
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                id="download-pdf-btn"
+                onclick="downloadA4Pdf()"
+                class="py-2.5 px-4 rounded font-mono text-xs font-semibold tracking-wider uppercase transition cursor-pointer bg-[var(--ink-primary)] text-[var(--bg-card)] hover:opacity-90"
+                data-i18n="s5_download_btn"
+              >
+                Download PDF ↓
+              </button>
+              <button
+                type="button"
+                onclick="triggerNativePrint()"
+                class="py-2.5 px-4 rounded font-mono text-xs font-semibold tracking-wider uppercase transition cursor-pointer border hairline-divider hover:opacity-80"
+                style="color: var(--ink-primary);"
+                data-i18n="s5_print_btn"
+              >
+                Print / Opslaan als PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Live 1-Pagina A4 CV Voorvertoning -->
+          <div class="w-full overflow-x-auto pb-2 flex justify-start xl:justify-center">
+            <div id="a4-resume">
+              <!-- Kop -->
+              <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5px solid #1A1A1A; padding-bottom: 7px; margin-bottom: 9px;">
+                <div>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 7.6pt; letter-spacing: 0.14em; text-transform: uppercase; color: #8F4526; font-weight: 600;">
+                    KANDIDAAT FULFILMENT INTEGRATION SPECIALIST — IKEA ZWOLLE
+                  </div>
+                  <h1 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 25pt; font-weight: 700; margin: 1px 0; line-height: 1; color: #1A1A1A;">
+                    Raphael Ligt
+                  </h1>
+                  <div style="font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin-top: 3px; color: #1A1A1A;">
+                    OPLOSSINGSGERICHT • STRESSBESTENDIG
+                  </div>
+                </div>
+                <div style="text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 7.5pt; line-height: 1.45; color: #3E3B35;">
+                  <div><strong>Zwolle, NL</strong></div>
+                  <div>36 uur/week · Vroege &amp; weekenddiensten</div>
+                  <div>Direct inzetbaar</div>
+                </div>
+              </div>
+
+              <!-- Profiel -->
+              <div style="margin-bottom: 9px; font-size: 8.2pt; color: #26231F;">
+                <p style="margin: 0 0 4px 0;">
+                  Al sinds 2014 beweeg ik mee met de flow van de logistieke operatie in IKEA Zwolle — van uitzendkracht naar co-worker, vijf jaar als warenlegger van het Talon, zes maanden interne stage tussen CFF Operation en Integration, en mijn huidige verantwoordelijkheid als Fulfilment Coordinator. Ik zie van nature waar stromen schuren en hoe assortiment, beschikbare ruimte, systemen en mensen elkaar beïnvloeden.
+                </p>
+                <p style="margin: 0;">
+                  Die praktische basis verbind ik nu met mijn HBO Associate Degree Bedrijfskunde (specialisatie Business Analist) en mijn ervaring in Excel — van het analyseren van voorraad- en procesdata met draaitabellen en Power Query tot het vertalen van cijfers naar heldere, werkbare overzichten. Als Fulfilment Integration Specialist wil ik cijfers vertalen naar heldere, werkbare overzichten en Sales en Logistiek nog strakker op elkaar laten aansluiten — voor optimale voorraadbeschikbaarheid en een soepele Omnichannel klantervaring.
+                </p>
+              </div>
+
+              <!-- 2-Koloms Kerninhoud -->
+              <div style="display: grid; grid-template-columns: 1.38fr 1fr; gap: 14px; border-top: 1px solid #C8C3B8; padding-top: 8px;">
+                <!-- Linkerkolom -->
+                <div>
+                  <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #8F4526; margin: 0 0 5px 0;">
+                    LOOPBAAN HIGHLIGHTS (2014 – 2025)
+                  </h2>
+
+                  <div style="margin-bottom: 6px;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 8.3pt;">
+                      <span>5 jaar Warenlegging Talon</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 7.3pt;">2020 – 2025</span>
+                    </div>
+                    <div style="font-size: 7.3pt; color: #5E584F; margin-bottom: 1px;">IKEA Zwolle · Fullserve &amp; SLM</div>
+                    <p style="margin: 0; font-size: 7.6pt; line-height: 1.32;">
+                      Zonder inwerkperiode eigen gemaakt tijdens S/M/S-range wisselingen; 146 palletlocaties teruggebracht naar gemiddeld 12. Werkmethode opgezet in Microsoft Planner voor PCD-cycli en overgedragen.
+                    </p>
+                  </div>
+
+                  <div style="margin-bottom: 6px;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 8.3pt;">
+                      <span>Dagverantwoordelijke &amp; Stagebegeleider</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 7.3pt;">2017 – 2020</span>
+                    </div>
+                    <div style="font-size: 7.3pt; color: #5E584F; margin-bottom: 1px;">IKEA Zwolle · Goodsflow &amp; Windesheim</div>
+                    <p style="margin: 0; font-size: 7.6pt; line-height: 1.32;">
+                      Drie jaar ontwikkeld in aansturing Goodsflow en begeleiding van Windesheim Logistiek Management studenten om de retourstroom op de Markethall terug te dringen.
+                    </p>
+                  </div>
+
+                  <div style="margin-bottom: 8px;">
+                    <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 8.3pt;">
+                      <span>Start in de Operatie</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; font-size: 7.3pt;">2014 – 2017</span>
+                    </div>
+                    <div style="font-size: 7.3pt; color: #5E584F; margin-bottom: 1px;">IKEA Zwolle · Uitzendkracht → Co-Worker</div>
+                    <p style="margin: 0; font-size: 7.6pt; line-height: 1.32;">
+                      Basis gelegd in Gatekeeper-rol, Inbound en Replenishment van vrachtwagen tot verkoopvloer.
+                    </p>
+                  </div>
+
+                  <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #7A5C2E; margin: 7px 0 4px 0;">
+                    PRAKTIJKCASES
+                  </h2>
+
+                  <ul style="margin: 0; padding-left: 12px; font-size: 7.6pt; line-height: 1.34;">
+                    <li style="margin-bottom: 4px;">
+                      <strong>Process Discovery Workshop (Miro):</strong> Samen met CFF Manager fundament gelegd tussen FOTL en FIS als voorbereiding op het IKEA NL Lean-traject.
+                    </li>
+                    <li style="margin-bottom: 4px;">
+                      <strong>Zomerpiek ’25 Inzichten (Excel):</strong> Historische dagrapporten (’23/’24) naast STP-volumes gelegd voor vracht-, paklijst- en staffinginzichten.
+                    </li>
+                    <li>
+                      <strong>Noodhulp Valencia 2024 (Google Sheets/Forms):</strong> Op afstand in enkele dagen een QR-gekoppelde voorraadstructuur gebouwd in het Engels en Spaans.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- Rechterkolom -->
+                <div style="border-left: 1px solid #C8C3B8; padding-left: 12px;">
+                  <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #8F4526; margin: 0 0 4px 0;">
+                    OPLEIDING &amp; FOCUS
+                  </h2>
+                  <div style="margin-bottom: 9px;">
+                    <div style="font-weight: 600; font-size: 8.3pt;">HBO AD Bedrijfskunde — Business Analist</div>
+                    <div style="font-size: 7.5pt; color: #5E584F;">NCOI · Afronding zomer 2027</div>
+                  </div>
+
+                  <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #8F4526; margin: 0 0 4px 0;">
+                    KERNCOMPETENTIES
+                  </h2>
+                  <ul style="margin: 0 0 9px 0; padding-left: 12px; font-size: 7.65pt; line-height: 1.4;">
+                    <li>SLM Voorraadbeheer</li>
+                    <li>Excel (Draaitabellen &amp; Power Query)</li>
+                    <li>Procesmapping (Miro)</li>
+                    <li>Structuur &amp; Overzicht</li>
+                    <li>Conceptuele denker</li>
+                  </ul>
+
+                  <h2 style="font-family: 'JetBrains Mono', monospace; font-size: 7.8pt; letter-spacing: 0.14em; text-transform: uppercase; color: #7A5C2E; margin: 0 0 4px 0;">
+                    NAST DE WERKVLOER
+                  </h2>
+                  <p style="margin: 0; font-size: 7.55pt; line-height: 1.35; color: #3E3B35;">
+                    Muziek &amp; Studio (alt R&amp;B, vocal training, songwriting) · Ambachtelijk bakken &amp; koken (Napolitaanse pizza, poolish, Tarte Tatin, zuurdesem/brioche) · Vaderschap (Neomi).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM VORIGE / VOLGENDE CONTROLS -->
+    <footer class="flex items-center justify-between pt-5 mt-5 border-t hairline-divider">
+      <button
+        type="button"
+        id="prev-btn"
+        onclick="prevSlide()"
+        class="font-mono text-xs font-semibold tracking-wider px-4 py-2.5 rounded archival-subtle hover:opacity-80 disabled:opacity-35 transition cursor-pointer"
+        data-i18n="btn_prev"
+      >
+        ← VORIGE
+      </button>
+
+      <span id="slide-counter" class="font-mono text-xs tracking-widest" style="color: var(--ink-muted);">
+        01 / 05
+      </span>
+
+      <button
+        type="button"
+        id="next-btn"
+        onclick="nextSlide()"
+        class="font-mono text-xs font-semibold tracking-wider px-4 py-2.5 rounded archival-subtle hover:opacity-80 disabled:opacity-35 transition cursor-pointer"
+        data-i18n="btn_next"
+      >
+        VOLGENDE →
+      </button>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIEVE LOGICA (SLIDES, KRIJTLIJN, POLAROIDS, PDF, I18N)
+       ========================================================= -->
+  <script>
+    let currentSlide = 0;
+    let currentLang = 'nl';
+    let activeS2Node = 'n1';
+
+    const slides = document.querySelectorAll('.slide-panel');
+    const dots = document.querySelectorAll('.slide-dot');
+    const totalSlides = slides.length;
+
+    const nodeDetails = {
+      nl: {
+        n1: {
+          tag: 'IJKPUNT 01 // 2014 – 2017 · START IN DE OPERATIE',
+          text: 'Door te beginnen in de fysieke uitvoering op de vloer heb ik elke stap van vrachtwagen tot verkoopvloer zelf gedraaid. Daardoor zie ik direct hoe keuzes aan de systeemkant doorwerken in loopmeters, werkdruk en voorraadnauwkeurigheid. In deze periode legde ik de basis in de processen rondom de Gatekeeper-rol, Inbound en Replenishment in samenwerking met Dagverantwoordelijken en Teammanagers.'
+        },
+        n2: {
+          tag: 'IJKPUNT 02 // 2017 – 2020 · DAGVERANTWOORDELIJKE & STAGEBEGELEIDER',
+          text: 'Na de opening van de winkel in 2015 ontstond er ruimte voor het verbeteren en optimaliseren van kernprocessen. Ik begeleidde studenten Logistiek Management van Windesheim, waarmee we concrete resultaten boekten in het terugdringen van de retourstroom op de Markethall. Daarnaast ontwikkelde ik mijn operationeel leidinggevende vaardigheden binnen de rol van Dagverantwoordelijke.'
+        },
+        n3: {
+          tag: 'IJKPUNT 03 // 2020 – 2025 · 5 JAAR WARENLEGGER TALON',
+          text: 'In deze periode schakelde de winkel van S-range naar M-range en terug naar S-range. Zonder inwerkperiode maakte ik mij het warenleggen eigen en bracht ik 146 palletlocaties terug naar gemiddeld 12 — wat de pickingefficiëntie verhoogde en werkfrustratie op de vloer verminderde. Daarnaast zette ik een werkmethode op in Microsoft Planner om de vaste cycli van PCD’s overzichtelijk te houden voor het Talon, en droeg ik dit centrale overzicht over aan de huidige warenleggers.'
+        }
+      },
+      en: {
+        n1: {
+          tag: 'NODE 01 // 2014 – 2017 · STARTING IN OPERATIONS',
+          text: 'By starting physically on the shop floor, I experienced every step from truck to sales floor firsthand. This lets me immediately see how system choices impact walking distance, workload, and stock accuracy. During this period I built my foundation in the Gatekeeper role, Inbound, and Replenishment alongside Daily Leads and Team Managers.'
+        },
+        n2: {
+          tag: 'NODE 02 // 2017 – 2020 · DAILY LEAD & INTERNSHIP SUPERVISOR',
+          text: 'After the store opening in 2015, room emerged to improve and optimize core processes. I supervised Logistics Management students from Windesheim, achieving concrete results in reducing the return flow in the Markethall. In parallel, I developed my operational leadership skills as Daily Lead.'
+        },
+        n3: {
+          tag: 'NODE 03 // 2020 – 2025 · 5 YEARS TALON STOCK PLACEMENT',
+          text: 'During this period the store shifted from S-range to M-range and back to S-range. Without an onboarding period I mastered stock placement and reduced 146 pallet locations down to an average of 12 — improving picking efficiency and lowering floor frustration. I also built a Microsoft Planner workflow for recurring PCD cycles and handed this central overview over to the current stock placement team.'
+        }
+      }
+    };
+
+    const i18n = {
+      nl: {
+        s1_kicker: 'CURRICULUM VITAE & PROFIEL',
+        s1_target_role: 'Kandidaat Fulfilment Integration Specialist — IKEA Zwolle',
+        s1_character_line: 'OPLOSSINGSGERICHT • STRESSBESTENDIG',
+        s1_bio_p1: 'Al sinds 2014 beweeg ik mee met de flow van de logistieke operatie in IKEA Zwolle — van uitzendkracht naar co-worker, vijf jaar als warenlegger van het Talon, zes maanden interne stage tussen CFF Operation en Integration, en mijn huidige verantwoordelijkheid als Fulfilment Coordinator. Ik zie van nature waar stromen schuren en hoe assortiment, beschikbare ruimte, systemen en mensen elkaar beïnvloeden.',
+        s1_bio_p2: 'Die praktische basis verbind ik nu met mijn HBO Associate Degree Bedrijfskunde (specialisatie Business Analist) en mijn ervaring in Excel — van het analyseren van voorraad- en procesdata met draaitabellen en Power Query tot het vertalen van cijfers naar heldere, werkbare overzichten. Als Fulfilment Integration Specialist wil ik cijfers vertalen naar heldere, werkbare overzichten en Sales en Logistiek nog strakker op elkaar laten aansluiten — voor optimale voorraadbeschikbaarheid en een soepele Omnichannel klantervaring.',
+        s1_col1_label: 'OPLEIDING & FOCUS',
+        s1_col1_val: 'HBO AD Bedrijfskunde — Business Analist (NCOI, afronding zomer 2027)',
+        s1_col2_label: 'KERNCOMPETENTIES',
+        s1_col2_val: 'SLM Voorraadbeheer · Excel · Procesmapping · Structuur & Overzicht · Conceptuele denker',
+        s1_col3_label: 'BESCHIKBAARHEID',
+        s1_col3_val: '36 uur/week · Vroege & weekenddiensten · Direct inzetbaar',
+        s1_follow_line: 'Volg de lijn: 2014 → Heden ↗',
+        s2_kicker: '02 // Loopbaan Highlights',
+        s2_title: 'Van de vloer naar procesbeheer',
+        s2_sub: 'Klik op een tijdlijn-knoop langs de lijn voor het operationele verhaal achter de rol.',
+        s2_n1_title: 'Start in de Operatie',
+        s2_n1_short: 'Van uitzendkracht naar vaste Co-Worker; basis gelegd in Inbound, Gatekeeping en Replenishment.',
+        s2_n2_title: 'Dagverantwoordelijke & Stagebegeleider',
+        s2_n2_short: 'Drie jaar ontwikkeld in de aansturing van het Goodsflow-proces en stagebegeleiding op retourenoptimalisatie in de Markethall.',
+        s2_n3_title: '5 jaar Warenlegging Talon',
+        s2_n3_short: 'Verantwoordelijk voor locatie-indeling en Fullserve-pickingefficiëntie voor low-flow artikelen; balans tussen assortiment, loopmeters en beschikbare ruimte.',
+        s3_kicker: '03 // Praktijkcases',
+        s3_meta: '3 CONCREET UITGEWERKTE CASUSSEN',
+        s3_title: 'Praktijkcases & Analytische Toolbox',
+        s3_sub: 'Drie op zichzelf staande praktijkcases die laten zien hoe ik samenwerking, data-analyse en voorraadstructuur direct inzet binnen een Integration-rol.',
+        s3_c1_label: 'CASUS 01 // INTERNE STAGE CFF OPERATION & INTEGRATION',
+        s3_c1_title: 'Process Discovery Workshop',
+        s3_c1_tools: 'Business Process Modelling · Miro',
+        s3_c1_body: 'Tijdens mijn stage heb ik samen met de CFF Manager gekeken hoe we een stevig fundament konden bouwen tussen FOTL en FIS binnen het nieuwe CFF-team. Als voorbereiding op het Lean-traject vanuit IKEA NL organiseerde en faciliteerde ik een Process Discovery Workshop in Miro. Het doel was een gezamenlijk vertrekpunt creëren waarmee het team via een duidelijke visie en missie de samenwerking kon versterken en knelpunten kon identificeren. Hoewel de sessie door de rijke discussie bij Visie & Missie bleef hangen, gaf het de CFF Manager, FOTL en FIS wel waardevol inzicht in de gezamenlijke koers.',
+        s3_c1_fis: '<strong>Link met FIS:</strong> Versterken van de samenwerking tussen teams, kennis actief delen en procesverbetering structureren.',
+        s3_c2_label: 'CASUS 02 // INTERNE STAGE CFF OPERATION & INTEGRATION',
+        s3_c2_title: 'Zomerpiek ’25 Inzichten',
+        s3_c2_tools: 'Excel',
+        s3_c2_body: 'Ter voorbereiding op de Zomerpiek 2025 verzamelde ik historische data uit de dagrapporten van Operations over 2023 en 2024. In Microsoft Excel maakte ik deze gegevens overzichtelijk en vertaalde ik ze naar concrete inzichten, zoals de toename van het aantal en type vrachten tijdens de zomerpiek, het gemiddelde aantal ontvangen vrachten per weekdag en de stijging in paklijstregels. Door deze data naast de STP-volumes te leggen, zocht ik naar trends om staffing en werkrollen beter te laten aansluiten op de verwachte volumes.',
+        s3_c2_fis: '<strong>Link met FIS:</strong> Peak planning, forecasting en technische analyses vertalen naar begrijpelijke overzichten voor teammanagers.',
+        s3_c3_label: 'CASUS 03 // VRIJWILLIGERSWERK OP AFSTAND',
+        s3_c3_title: 'Noodhulp Overstromingen Valencia 2024',
+        s3_c3_tools: 'Google Sheets · Google Forms',
+        s3_c3_body: 'In een hectische noodhulpsituatie in Valencia bouwde ik vanaf nul een complete magazijnindeling, werkproces en QR-gekoppelde voorraadregistratie in Google Sheets en Google Forms. Zo behielden wisselende teams realtime overzicht over binnenkomende en uitgaande noodhulpgoederen. Ik bracht dit project in enkele dagen van concept tot werkend systeem — zonder voorafgaande kennis van het project en volledig op afstand in het Engels en Spaans.',
+        s3_c3_fis: '<strong>Link met FIS:</strong> Zelfsturend en stressbestendig werken, snel schakelen en uit chaos direct een betrouwbare voorraadstructuur bouwen.',
+        s4_kicker: '04 // Persoonlijk',
+        s4_title: 'Wanneer ik uitklok',
+        s4_sub: 'Drie passies die mij buiten werktijd opladen — en die direct terugkomen in mijn oog voor ritme, precisie en mensen.',
+        s4_p1_title: 'Muziek & Studio',
+        s4_p1_desc: 'Alternatieve R&B, producing en songwriting — luisteren naar nuance, ritme en gelaagdheid. In mijn thuisstudio analyseer ik frequenties, melodieën en bewerk ik sounds tot ze één harmonie vormen.',
+        s4_p2_title: 'Ambachtelijk Bakken & Koken',
+        s4_p2_desc: 'Michelin-level Tarte Tatin, kaneelbroodjes en stokbroden. Zeker eens in de maand verandert mijn keuken in een ambachtelijke bakkerij, of test ik een nieuw hartig recept — precisie in hydratatie, timing en procesbeheersing is key.',
+        s4_p3_title: 'Vaderschap',
+        s4_p3_desc: 'Tijd doorbrengen met mijn dochter — samen op avontuur, aandacht en tijd voor elkaar, en soms gewoon lekker bankhangen.',
+        s5_kicker: '05 // Dossier Export',
+        s5_title: '1-Pagina A4 CV',
+        s5_download_btn: 'Download PDF ↓',
+        s5_print_btn: 'Print / Opslaan als PDF',
+        btn_prev: '← VORIGE',
+        btn_next: 'VOLGENDE →'
+      },
+      en: {
+        s1_kicker: 'CURRICULUM VITAE & PROFILE',
+        s1_target_role: 'Candidate Fulfilment Integration Specialist — IKEA Zwolle',
+        s1_character_line: 'SOLUTION-DRIVEN • STRESS-RESISTANT',
+        s1_bio_p1: 'Since 2014, I have moved with the flow of logistics operations at IKEA Zwolle — progressing from temp worker to co-worker, five years managing Talon stock placement, a six-month internal internship bridging CFF Operation and Integration, and my current role as Fulfilment Coordinator. I naturally spot where flows create friction and how assortment, available space, systems, and people interact.',
+        s1_bio_p2: 'I now connect that hands-on foundation with my Associate Degree in Business Administration (Business Analyst) and Excel experience — from analyzing stock and process data with pivot tables and Power Query to translating numbers into clear, practical overviews. As Fulfilment Integration Specialist, I aim to translate numbers into clear, practical overviews and align Sales and Logistics even more closely — ensuring optimal stock availability and a seamless Omnichannel customer experience.',
+        s1_col1_label: 'EDUCATION & FOCUS',
+        s1_col1_val: 'HBO AD Business Administration — Business Analyst (NCOI, graduating summer 2027)',
+        s1_col2_label: 'CORE COMPETENCIES',
+        s1_col2_val: 'SLM Inventory Management · Excel · Process Mapping · Structure & Overview · Conceptual Thinker',
+        s1_col3_label: 'AVAILABILITY',
+        s1_col3_val: '36 hrs/week · Early & weekend shifts · Available immediately',
+        s1_follow_line: 'Follow the line: 2014 → Present ↗',
+        s2_kicker: '02 // Career Highlights',
+        s2_title: 'From the floor to process control',
+        s2_sub: 'Click a timeline node along the line to read the operational story behind each step.',
+        s2_n1_title: 'Starting in Operations',
+        s2_n1_short: 'Temp worker to permanent Co-Worker; built core foundation in Inbound, Gatekeeping, and Replenishment.',
+        s2_n2_title: 'Daily Lead & Internship Supervisor',
+        s2_n2_short: 'Three years developing Goodsflow coordination and supervising interns on return-flow optimization in the Markethall.',
+        s2_n3_title: '5 Years Talon Stock Placement',
+        s2_n3_short: 'Responsible for location setup and Fullserve picking efficiency for low-flow articles; balancing assortment, walking distance, and space.',
+        s3_kicker: '03 // Case Studies',
+        s3_meta: '3 CONCRETE CASE STUDIES',
+        s3_title: 'Case Studies & Analytical Toolbox',
+        s3_sub: 'Three standalone practical cases demonstrating how I apply collaboration, data analysis, and inventory structure directly within an Integration role.',
+        s3_c1_label: 'CASE 01 // INTERNAL INTERNSHIP CFF OPERATION & INTEGRATION',
+        s3_c1_title: 'Process Discovery Workshop',
+        s3_c1_tools: 'Business Process Modelling · Miro',
+        s3_c1_body: 'During my internship, I partnered with the CFF Manager to explore how to build a solid foundation between FOTL and FIS within the new CFF team. Ahead of the IKEA NL Lean rollout, I organized and facilitated a Process Discovery Workshop in Miro. The goal was to create a shared starting point where the team could align on vision and mission, strengthen collaboration, and identify bottlenecks. Although the rich discussion paused at Vision & Mission, it gave the CFF Manager, FOTL, and FIS valuable insight into their shared direction.',
+        s3_c1_fis: '<strong>Link to FIS:</strong> Strengthening cross-team collaboration, actively sharing knowledge, and structuring process improvements.',
+        s3_c2_label: 'CASE 02 // INTERNAL INTERNSHIP CFF OPERATION & INTEGRATION',
+        s3_c2_title: 'Summer Peak ’25 Insights',
+        s3_c2_tools: 'Excel',
+        s3_c2_body: 'In preparation for Summer Peak 2025, I gathered historical data from Operations daily reports across 2023 and 2024. Using Microsoft Excel, I structured this data and translated it into clear insights—covering the increase in volume and types of deliveries during the peak, average weekday arrivals, and growth in packing list lines. By comparing these figures against STP volumes, I identified trends to better align staffing and roles with expected demand.',
+        s3_c2_fis: '<strong>Link to FIS:</strong> Peak planning, forecasting, and translating technical analyses into clear overviews for team managers.',
+        s3_c3_label: 'CASE 03 // REMOTE VOLUNTEER WORK',
+        s3_c3_title: 'Valencia Flood Relief 2024',
+        s3_c3_tools: 'Google Sheets · Google Forms',
+        s3_c3_body: 'During a hectic emergency relief effort in Valencia, I built a complete warehouse layout, workflow, and QR-linked inventory tracker in Google Sheets and Google Forms from scratch. This gave rotating teams real-time visibility into incoming and outgoing aid supplies. I took the project from concept to working system in just a few days—with no prior knowledge of the project, working remotely in English and Spanish.',
+        s3_c3_fis: '<strong>Link to FIS:</strong> Self-directed and calm under pressure, adapting rapidly, and turning chaos into a reliable inventory structure.',
+        s4_kicker: '04 // Off the Clock',
+        s4_title: 'When I Clock Out',
+        s4_sub: 'Three passions that recharge me outside work — reflected in my eye for rhythm, precision, and people.',
+        s4_p1_title: 'Music & Studio',
+        s4_p1_desc: 'Alternative R&B, producing, and songwriting — listening for nuance, rhythm, and layering. In my home studio I analyze frequencies, melodies, and shape sounds into a single harmony.',
+        s4_p2_title: 'Artisan Baking & Cooking',
+        s4_p2_desc: 'Michelin-level Tarte Tatin, cinnamon rolls, and baguettes. At least once a month my kitchen turns into an artisan bakery, or I test a new savory recipe — precision in hydration, timing, and process control is key.',
+        s4_p3_title: 'Fatherhood',
+        s4_p3_desc: 'Spending time with my daughter — going on adventures together, real focus and quality time, and sometimes just relaxing on the couch.',
+        s5_kicker: '05 // Dossier Export',
+        s5_title: '1-Page A4 CV',
+        s5_download_btn: 'Download PDF ↓',
+        s5_print_btn: 'Print / Save as PDF',
+        btn_prev: '← PREVIOUS',
+        btn_next: 'NEXT →'
+      }
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3400);
+    }
+
+    function updateSlideUI() {
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('active', idx === currentSlide);
+      });
+      dots.forEach((dot, idx) => {
+        if (idx === currentSlide) {
+          dot.style.backgroundColor = 'var(--ink-primary)';
+          dot.style.color = 'var(--bg-card)';
+          dot.style.fontWeight = '700';
+        } else {
+          dot.style.backgroundColor = 'var(--bg-subtle)';
+          dot.style.color = 'var(--ink-secondary)';
+          dot.style.fontWeight = '400';
+        }
+      });
+      document.getElementById('slide-counter').textContent = `0${currentSlide + 1} / 0${totalSlides}`;
+      document.getElementById('prev-btn').disabled = currentSlide === 0;
+      document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < totalSlides) {
+        currentSlide = index;
+        updateSlideUI();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        updateSlideUI();
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        currentSlide--;
+        updateSlideUI();
+      }
+    }
+
+    function selectNode(nodeKey) {
+      activeS2Node = nodeKey;
+      ['n1', 'n2', 'n3'].forEach((k) => {
+        const el = document.getElementById(`node-s2-${k}`);
+        if (el) {
+          el.classList.toggle('ring-1', k === nodeKey);
+          el.classList.toggle('ring-[var(--accent-terra)]', k === nodeKey);
+        }
+      });
+      const data = nodeDetails[currentLang][nodeKey];
+      document.getElementById('s2-detail-tag').textContent = data.tag;
+      document.getElementById('s2-detail-text').textContent = data.text;
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'nl' ? 'en' : 'nl';
+      const dict = i18n[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      selectNode(activeS2Node);
+    }
+
+    function toggleTheme() {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        btn.textContent = 'NOIR';
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+        btn.textContent = 'VELLUM';
+      }
+      updateSlideUI();
+    }
+
+    function triggerNativePrint() {
+      try {
+        window.print();
+      } catch (err) {
+        showToast('Gebruik Ctrl+P / Cmd+P of Download PDF.');
+      }
+    }
+
+    async function downloadA4Pdf() {
+      const btn = document.getElementById('download-pdf-btn');
+      const originalLabel = btn ? btn.textContent : '';
+      if (btn) btn.textContent = currentLang === 'nl' ? 'PDF GENEREREN...' : 'GENERATING PDF...';
+      showToast(currentLang === 'nl' ? '1-Pagina A4 PDF wordt gegenereerd...' : 'Generating 1-Page A4 PDF...');
+
+      const sourceSheet = document.getElementById('a4-resume');
+
+      if (typeof html2pdf !== 'undefined') {
+        try {
+          const opt = {
+            margin: 0,
+            filename: 'CV_Raphael_Ligt_FIS_IKEA_Zwolle.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all'] }
+          };
+
+          await html2pdf().set(opt).from(sourceSheet).save();
+          if (btn) btn.textContent = originalLabel;
+          showToast(currentLang === 'nl' ? 'PDF gedownload: CV_Raphael_Ligt_FIS_IKEA_Zwolle.pdf' : 'PDF downloaded!');
+          return;
+        } catch (err) {
+          console.error('html2pdf fallback naar print:', err);
+        }
+      }
+
+      if (btn) btn.textContent = originalLabel;
+      triggerNativePrint();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 55) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    updateSlideUI();
+    selectNode('n1');
+  </script>
+</body>
+</html>
